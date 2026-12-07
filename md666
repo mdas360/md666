@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাপ ও ফাইল আপলোড সেন্টার</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .upload-box {
+      background-color: #1e293b;
+      padding: 30px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    h2 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input[type="text"],
+    select,
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    input[type="file"] {
+      border: 2px dashed #38bdf8;
+      cursor: pointer;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="upload-box">
+    <h2>ফাইল ও অ্যাপ আপলোড</h2>
+    <p class="subtitle">অ্যাপ (APK), জিপ, ছবি, ভিডিও বা যেকোনো ফাইল এখান থাইকা আপলোড করো</p>
+
+    <form action="#" method="POST" enctype="multipart/form-data">
+      <!-- ফাইলের নাম -->
+      <label for="title">অ্যাপ বা ফাইলের নাম *</label>
+      <input type="text" id="title" name="title" placeholder="যেমন: আমার নতুন অ্যাপ v1.0" required>
+
+      <!-- ক্যাটাগরি নির্বাচন -->
+      <label for="category">কী ধরনের ফাইল আপলোড করবা? *</label>
+      <select id="category" name="category" required>
+        <option value="app">মোবাইল অ্যাপ (.apk / .aab)</option>
+        <option value="software">সফটওয়্যার বা জিপ ফাইল (.zip / .rar)</option>
+        <option value="media">ছবি, অডিও বা ভিডিও</option>
+        <option value="document">পিডিএফ বা ডকুমেন্ট (.pdf / .docx)</option>
+        <option value="other">অন্যান্য ফাইল</option>
+      </select>
+
+      <!-- ভার্সন বা সাইজ -->
+      <label for="version">ভার্সন (যদি অ্যাপ বা সফটওয়্যার হয়)</label>
+      <input type="text" id="version" name="version" placeholder="যেমন: v1.0.2">
+
+      <!-- বিবরণ -->
+      <label for="description">ফাইল সম্পর্কে বিস্তারিত তথ্য</label>
+      <textarea id="description" name="description" rows="3" placeholder="এই অ্যাপ বা ফাইলটা কী কামে লাগে তা সংক্ষেপে লেখো..."></textarea>
+
+      <!-- ফাইল বাছাই -->
+      <label for="fileUpload">ফাইল বাছাই করো (একসাথে একাধিক ফাইলও পারবা) *</label>
+      <input type="file" id="fileUpload" name="files[]" multiple required>
+
+      <!-- আপলোড বাটন -->
+      <button type="submit">এখনই আপলোড করো</button>
+    </form>
+  </div>
+
+</body>
+</html>
